@@ -1,0 +1,268 @@
+// Shapes here mirror the "Database Collections" section of the project
+// brief field-for-field (Products / Customers / Orders), so swapping mock
+// data for real API responses requires no remapping in the components.
+
+export const mockProducts = [
+  {
+    id: "P-1001",
+    name: "Black Embroidered Maxi",
+    category: "Women's Collection",
+    price: 4999,
+    description: "Hand-embroidered maxi dress, ideal for Eid and formal evenings.",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Black"],
+    stock: 18,
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=400",
+    discount: 0,
+    rating: 4.8,
+  },
+  {
+    id: "P-1002",
+    name: "Black Chiffon Dress",
+    category: "Women's Collection",
+    price: 5499,
+    description: "Flowy chiffon dress with delicate sleeve detailing.",
+    sizes: ["S", "M", "L"],
+    colors: ["Black", "Beige"],
+    stock: 9,
+    image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?q=80&w=400",
+    discount: 10,
+    rating: 4.6,
+  },
+  {
+    id: "P-1003",
+    name: "Classic Oxford Shirt",
+    category: "Men's Collection",
+    price: 2799,
+    description: "Breathable cotton oxford, tailored fit.",
+    sizes: ["M", "L", "XL", "XXL"],
+    colors: ["White", "Sky Blue"],
+    stock: 32,
+    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=400",
+    discount: 0,
+    rating: 4.5,
+  },
+  {
+    id: "P-1004",
+    name: "Leather Belt",
+    category: "Accessories",
+    price: 1499,
+    description: "Genuine leather belt with brushed gold buckle.",
+    sizes: ["Free Size"],
+    colors: ["Black", "Brown"],
+    stock: 41,
+    image: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?q=80&w=400",
+    discount: 0,
+    rating: 4.3,
+  },
+  {
+    id: "P-1005",
+    name: "Slim Fit Jeans",
+    category: "Men's Collection",
+    price: 3299,
+    description: "Stretch denim, slim tapered leg.",
+    sizes: ["30", "32", "34", "36"],
+    colors: ["Indigo", "Black"],
+    stock: 5,
+    image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=400",
+    discount: 15,
+    rating: 4.4,
+  },
+  {
+    id: "P-1006",
+    name: "Everyday Sneakers",
+    category: "Shoes",
+    price: 2999,
+    description: "Lightweight sneakers for daily wear.",
+    sizes: ["38", "39", "40", "41", "42"],
+    colors: ["White", "Black"],
+    stock: 22,
+    image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=400",
+    discount: 0,
+    rating: 4.7,
+  },
+];
+
+export const mockCustomers = [
+  {
+    id: "C-2001",
+    name: "Ayesha Khan",
+    phone: "+92 300 1234567",
+    instagramId: "@ayesha.k",
+    address: "House 12, F-10, Islamabad",
+    orderHistory: ["O-3001"],
+    preferences: { favoriteColor: "Black", category: "Women's Collection", budget: 6000 },
+  },
+  {
+    id: "C-2002",
+    name: "Bilal Ahmed",
+    phone: "+92 321 9876543",
+    instagramId: "@bilal.ahmed",
+    address: "Street 4, DHA Phase 6, Lahore",
+    orderHistory: ["O-3002", "O-3004"],
+    preferences: { favoriteColor: "Blue", category: "Men's Collection", budget: 4000 },
+  },
+  {
+    id: "C-2003",
+    name: "Sana Malik",
+    phone: "+92 333 5551122",
+    instagramId: "@sana.malik",
+    address: "Model Town, Lahore",
+    orderHistory: ["O-3003"],
+    preferences: { favoriteColor: "Beige", category: "Women's Collection", budget: 8000 },
+  },
+];
+
+export const mockOrders = [
+  {
+    id: "O-3001",
+    customerId: "C-2001",
+    customerName: "Ayesha Khan",
+    products: [{ productId: "P-1001", name: "Black Embroidered Maxi", quantity: 1, price: 4999 }],
+    quantity: 1,
+    status: "Delivered",
+    paymentStatus: "Paid",
+    trackingNumber: "TRK-88231",
+    total: 4999,
+    date: "2026-06-24",
+  },
+  {
+    id: "O-3002",
+    customerId: "C-2002",
+    customerName: "Bilal Ahmed",
+    products: [
+      { productId: "P-1003", name: "Classic Oxford Shirt", quantity: 2, price: 2799 },
+      { productId: "P-1004", name: "Leather Belt", quantity: 1, price: 1499 },
+    ],
+    quantity: 3,
+    status: "Shipped",
+    paymentStatus: "Paid",
+    trackingNumber: "TRK-88232",
+    total: 7097,
+    date: "2026-06-27",
+  },
+  {
+    id: "O-3003",
+    customerId: "C-2003",
+    customerName: "Sana Malik",
+    products: [{ productId: "P-1002", name: "Black Chiffon Dress", quantity: 1, price: 5499 }],
+    quantity: 1,
+    status: "Processing",
+    paymentStatus: "Pending",
+    trackingNumber: "—",
+    total: 4949,
+    date: "2026-06-29",
+  },
+  {
+    id: "O-3004",
+    customerId: "C-2002",
+    customerName: "Bilal Ahmed",
+    products: [{ productId: "P-1005", name: "Slim Fit Jeans", quantity: 1, price: 3299 }],
+    quantity: 1,
+    status: "Pending",
+    paymentStatus: "Pending",
+    trackingNumber: "—",
+    total: 2804,
+    date: "2026-06-30",
+  },
+];
+
+export const mockConversations = [
+  {
+    id: "CV-01",
+    channel: "Instagram",
+    customerName: "Ayesha Khan",
+    handle: "@ayesha.k",
+    intent: "Product Search",
+    sentiment: "Interested Buyer",
+    lastMessage: "Would you like to see pictures?",
+    updatedAt: "2026-06-30 14:12",
+    messages: [
+      { from: "customer", text: "Hi", time: "14:05" },
+      {
+        from: "ai",
+        text:
+          "Welcome to FashionHub ❤ Thank you for contacting us. How may I help you today?\n1. New Arrivals\n2. Women's Collection\n3. Men's Collection\n4. Order Tracking\n5. Delivery Information",
+        time: "14:05",
+      },
+      { from: "customer", text: "I need a black dress for Eid", time: "14:07" },
+      {
+        from: "ai",
+        text:
+          "I found these options for you:\nBlack Embroidered Maxi — Rs 4,999\nBlack Chiffon Dress — Rs 5,499\nWould you like to see pictures?",
+        time: "14:07",
+      },
+      { from: "customer", text: "Yes please, and what sizes do you have?", time: "14:10" },
+      { from: "ai", text: "Both come in S, M, L, and XL. Which one would you like to order?", time: "14:12" },
+    ],
+  },
+  {
+    id: "CV-02",
+    channel: "WhatsApp",
+    customerName: "Bilal Ahmed",
+    handle: "+92 321 9876543",
+    intent: "Order Placement",
+    sentiment: "Happy Customer",
+    lastMessage: "Order confirmed! Your tracking number is TRK-88232.",
+    updatedAt: "2026-06-27 11:40",
+    messages: [
+      { from: "customer", text: "How can I place an order?", time: "11:20" },
+      { from: "ai", text: "Sure! Please share the product name, size, and your delivery address.", time: "11:21" },
+      { from: "customer", text: "Classic Oxford Shirt, size L, and a leather belt", time: "11:25" },
+      { from: "ai", text: "Got it. Can you confirm your delivery address?", time: "11:26" },
+      { from: "customer", text: "Street 4, DHA Phase 6, Lahore", time: "11:30" },
+      { from: "ai", text: "Order confirmed! Your tracking number is TRK-88232.", time: "11:40" },
+    ],
+  },
+  {
+    id: "CV-03",
+    channel: "Instagram",
+    customerName: "Sana Malik",
+    handle: "@sana.malik",
+    intent: "Complaint",
+    sentiment: "Frustrated Customer",
+    lastMessage: "I received a damaged item, please help.",
+    updatedAt: "2026-06-30 09:02",
+    messages: [
+      { from: "customer", text: "I received a damaged item", time: "09:00" },
+      {
+        from: "ai",
+        text: "I'm sorry to hear that. Could you share a photo of the damage so we can process a quick exchange?",
+        time: "09:02",
+      },
+    ],
+  },
+];
+
+export const mockDashboardStats = {
+  totalOrders: 128,
+  totalRevenue: 612400,
+  activeConversations: 34,
+  conversionRate: 0.187,
+};
+
+export const mockSalesTrend = [
+  { day: "Mon", revenue: 42000, orders: 9 },
+  { day: "Tue", revenue: 51000, orders: 11 },
+  { day: "Wed", revenue: 38000, orders: 7 },
+  { day: "Thu", revenue: 67000, orders: 14 },
+  { day: "Fri", revenue: 89000, orders: 19 },
+  { day: "Sat", revenue: 102000, orders: 24 },
+  { day: "Sun", revenue: 76000, orders: 16 },
+];
+
+export const mockIntentBreakdown = [
+  { intent: "Product Search", value: 38 },
+  { intent: "Delivery Inquiry", value: 22 },
+  { intent: "Order Placement", value: 18 },
+  { intent: "Discount Inquiry", value: 12 },
+  { intent: "Complaint", value: 6 },
+  { intent: "Return Request", value: 4 },
+];
+
+export const mockOrderStatus = [
+  { status: "Delivered", value: 58 },
+  { status: "Shipped", value: 27 },
+  { status: "Processing", value: 24 },
+  { status: "Pending", value: 19 },
+];
